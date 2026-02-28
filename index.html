@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kcarl & Vanessa — Wedding Invitation</title>
+  <meta property="og:title" content="Kcarl & Vanessa Wedding Invitation">
+  <meta property="og:description" content="You are cordially invited to the intimate wedding of Kcarl & Vanessa — March 9, 2026">
+  <meta property="og:image" content="1.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0e0003;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 16px 50px;
+      gap: 20px;
+      font-family: Georgia, serif;
+    }
+
+    .page {
+      max-width: 480px;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 16px 50px rgba(0,0,0,0.8), 0 0 28px rgba(160,100,30,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .page:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.9), 0 0 50px rgba(180,130,40,0.4);
+    }
+    .page img { width: 100%; display: block; }
+
+    /* Card 3 RSVP */
+    .rsvp-wrap {
+      position: relative;
+      display: block;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .rsvp-wrap img { width: 100%; display: block; }
+    .rsvp-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(60,5,5,0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: background 0.3s ease;
+      border-radius: 0;
+    }
+    .rsvp-wrap:hover .rsvp-overlay { background: rgba(40,3,3,0.55); }
+    .rsvp-badge {
+      opacity: 0;
+      background: rgba(255,255,255,0.97);
+      color: #6b0f0f;
+      padding: 13px 36px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .rsvp-wrap:hover .rsvp-badge { opacity: 1; transform: translateY(0); }
+
+    /* Timer */
+    .timer-bar {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 12px;
+      padding: 16px 24px;
+      text-align: center;
+    }
+    .timer-label {
+      color: rgba(201,168,76,0.7);
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .timer-digits {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .timer-num {
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 8px;
+      color: #c9a84c;
+      font-size: 1.6rem;
+      font-weight: bold;
+      width: 64px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+    }
+    .timer-unit-label {
+      color: rgba(201,168,76,0.55);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .timer-colon {
+      color: #c9a84c;
+      font-size: 1.6rem;
+      font-weight: bold;
+      padding-bottom: 18px;
+      opacity: 0.6;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:0.6} 50%{opacity:0.1} }
+
+    .hint {
+      color: rgba(201,168,76,0.6);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: -4px;
+    }
+    .dot {
+      display: inline-block; width: 5px; height: 5px;
+      background: #c9a84c; border-radius: 50%;
+      margin: 0 5px; vertical-align: middle;
+      animation: pulse 1.6s infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.4s; }
+    @keyframes pulse {
+      0%,100%{opacity:0.3;transform:scale(1)}
+      50%{opacity:1;transform:scale(1.5)}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Card 1: Main Invitation -->
+  <div class="page">
+    <img src="1.png" alt="Wedding Invitation – Kcarl & Vanessa">
+  </div>
+
+  <!-- Card 2: Guest Policy & Privacy Note -->
+  <div class="page">
+    <img src="2.png" alt="Guest Policy & Privacy Note">
+  </div>
+
+  <!-- Card 3: Gift & Attire — click to RSVP -->
+  <div class="page">
+    <a class="rsvp-wrap" id="rsvpLink" href="https://docs.google.com/forms/d/e/1FAIpQLScbFcu3k-mrYKosDUav2hilmoH9pNEjvFF7kBxAVFBjPI4dRw/viewform" target="_blank" rel="noopener">
+      <img src="3.png" alt="Gift Preference & Attire – Click to RSVP">
+      <div class="rsvp-overlay" id="rsvpOverlay">
+        <div class="rsvp-badge">✉ &nbsp;Click to RSVP</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Countdown Timer -->
+  <div class="timer-bar" id="timerBar">
+    <div class="timer-label">⏳ &nbsp;RSVP closes in</div>
+    <div class="timer-digits">
+      <div class="timer-unit">
+        <div class="timer-num" id="days">00</div>
+        <div class="timer-unit-label">Days</div>
+      </div>
+      <div class="timer-colon">:</div>
+      <div class="timer-unit">
+        <div class="timer-num" id="hours">00</div>
+        <div class="timer-unit-label">Hours</div>
+      </div>
+      <div class="timer-colon">:</div>
+      <div class="timer-unit">
+        <div class="timer-num" id="mins">00</div>
+        <div class="timer-unit-label">Mins</div>
+      </div>
+      <div class="timer-colon">:</div>
+      <div class="timer-unit">
+        <div class="timer-num" id="secs">00</div>
+        <div class="timer-unit-label">Secs</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint"><span class="dot"></span> Click the last picture to RSVP <span class="dot"></span></p>
+
+  <script>
+    const KEY = 'kcarl_vanessa_expiry';
+    let expiry = localStorage.getItem(KEY);
+    if (!expiry) {
+      expiry = Date.now() + (3 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(KEY, expiry);
+    } else {
+      expiry = parseInt(expiry);
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      const diff = expiry - Date.now();
+      if (diff <= 0) {
+        const link = document.getElementById('rsvpLink');
+        link.removeAttribute('href');
+        link.style.cursor = 'default';
+        const overlay = document.getElementById('rsvpOverlay');
+        overlay.style.cssText = 'position:absolute;inset:0;background:rgba(10,0,0,0.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:1;';
+        overlay.innerHTML = `
+          <div style="font-size:3rem">⛔</div>
+          <div style="color:#c9a84c;font-size:1.3rem;font-weight:bold;letter-spacing:3px;text-transform:uppercase">RSVP Closed</div>
+          <div style="color:rgba(201,168,76,0.6);font-size:0.85rem;letter-spacing:1.5px">This invitation has expired</div>
+        `;
+        document.getElementById('timerBar').innerHTML = `
+          <div style="color:rgba(201,168,76,0.6);font-size:0.85rem;letter-spacing:2px;text-transform:uppercase">⛔ &nbsp;RSVP period has ended</div>
+        `;
+        return;
+      }
+      document.getElementById('days').textContent  = pad(Math.floor(diff / 86400000));
+      document.getElementById('hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById('mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById('secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
+      setTimeout(tick, 1000);
+    }
+    tick();
+  </script>
+
+</body>
+</html>
